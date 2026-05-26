@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Лаба 3</title>
+</head>
+<body>
+
+<h1>Лабораторная работа 3</h1>
+
+<script>
+
+    // Функция нахождения максимума
+    function max(a, b) {
+        if (a > b) {
+            return a;
+        }
+        else {
+            return b;
+        }
+    }
+
+    let num1 = Number(prompt("Введите первое число"));
+    let num2 = Number(prompt("Введите второе число"));
+
+    alert("Максимальное число: " + max(num1, num2));
+    if (confirm("Доброго времени суток, готовы ответить на вопрос?")) {
+
+        let name = prompt("Как вас зовут?", "Введите имя");
+
+        alert("Ваше имя - " + name);
+    }
+
+    alert("Спасибо, что уделили время");
+
+</script>
+
+</body>
+</html>
