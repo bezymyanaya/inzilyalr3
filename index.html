@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Резюме</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            color: #333;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        .card {
+            width: 500px;
+            margin: 40px auto;
+            padding: 25px;
+            background-color: white;
+            border: 2px solid #999;
+            border-radius: 15px;
+            box-shadow: 0 0 15px gray;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: scale(1.02);
+        }
+
+        h1 {
+            font-size: 32px;
+            color: #4b4b4b;
+            text-shadow: 2px 2px 4px lightgray;
+        }
+
+        h2 {
+            font-size: 24px;
+        }
+
+        p {
+            font-size: 18px;
+        }
+
+        img {
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid #555;
+            box-shadow: 0 0 10px gray;
+        }
+
+        button {
+            font-size: 16px;
+            padding: 10px 15px;
+            border: 2px solid #333;
+            border-radius: 8px;
+            cursor: pointer;
+            background-color: white;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #333;
+            color: white;
+        }
+
+        input {
+            font-size: 16px;
+            padding: 8px;
+            border: 2px solid #777;
+            border-radius: 8px;
+            width: 250px;
+        }
+
+        .info {
+            transition: 0.3s;
+        }
+
+        .info:hover {
+            color: darkblue;
+            transform: scale(1.03);
+        }
+
+        @media (max-width: 600px) {
+
+            .card {
+                width: 90%;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            p {
+                font-size: 16px;
+            }
+
+            input {
+                width: 90%;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <h1>Резюме</h1>
+
+    <img src="https://i.pinimg.com/originals/09/71/b9/0971b920ce27fe698296559b811d83c2.jpg?nii=t" alt="Фото">
+
+    <h2>Имя: Inzilya</h2>
+
+    <h2>
+        Фамилия:
+        <span id="surname">Sadykova</span>
+    </h2>
+
+    <p class="info">
+        Студентка МГТУ «СТАНКИН»
+    </p>
+
+    <p class="info">
+        Специальность: автоматизация технологических процессов и производств
+    </p>
+
+    <p class="info">
+        Навыки: HTML, CSS, JavaScript, GitHub, SQL
+    </p>
+
+    <p class="info">
+        Интересы: frontend-разработка, аналитика, UI/UX
+    </p>
+
+    <br>
+
+    <input type="text"
+           id="newSurname"
+           placeholder="Введите новую фамилию">
+
+    <br><br>
+
+    <button onclick="changeSurname()">
+        Изменить фамилию
+    </button>
+
+    <br><br>
+
+    <button onclick="changeBackground()">
+        Сменить фон
+    </button>
+
+</div>
+
+<script>
+
+    // Изменение фамилии
+    function changeSurname() {
+
+        let text = document.getElementById("newSurname").value;
+
+        document.getElementById("surname").innerText = text;
+
+    }
+
+    // Случайный фон
+    function changeBackground() {
+
+        let colors = [
+            "#f2f2f2",
+            "#ffe4e1",
+            "#e6f7ff",
+            "#e8ffe8",
+            "#fff4cc",
+            "#f0e6ff"
+        ];
+
+        let randomColor =
+            colors[Math.floor(Math.random() * colors.length)];
+
+        document.body.style.backgroundColor = randomColor;
+
+    }
+
+</script>
+
+</body>
+</html>
