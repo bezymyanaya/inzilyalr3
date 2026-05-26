@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Резюме — Inzilya Sadykova</title>
+
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body{
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            color: #222;
+            line-height: 1.6;
+        }
+
+        header{
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg,#ffffff,#dfe7ff);
+        }
+
+        .hero{
+            max-width: 900px;
+            text-align: center;
+        }
+
+        .hero img{
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+        }
+
+        h1{
+            font-size: 42px;
+            color: #1d2340;
+        }
+
+        .subtitle{
+            font-size: 22px;
+            color: #5562d9;
+            margin: 10px 0;
+        }
+
+        .hero p{
+            max-width: 650px;
+            margin: 15px auto;
+            font-size: 18px;
+        }
+
+        .buttons{
+            margin-top: 25px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn{
+            padding: 12px 24px;
+            border: none;
+            border-radius: 30px;
+            background: #5562d9;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .btn:hover{
+            background: #3742b8;
+            transform: translateY(-3px);
+        }
+
+        .btn-light{
+            background: white;
+            color: #5562d9;
+            border: 2px solid #5562d9;
+        }
+
+        section{
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 20px;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: 0.8s;
+        }
+
+        section.show{
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        h2{
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 32px;
+            color: #1d2340;
+        }
+
+        .grid{
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+            gap: 20px;
+        }
+
+        .card{
+            background: white;
+            padding: 25px;
+            border-radius: 18px;
+            border: 1px solid #e2e2e2;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .card:hover{
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+        }
+
+        .card h3{
+            color: #5562d9;
+            margin-bottom: 10px;
+        }
+
+        .date{
+            color: gray;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .skills{
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .skill{
+            background: #e3e8ff;
+            color: #3742b8;
+            padding: 10px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .skill:hover{
+            background: #5562d9;
+            color: white;
+        }
+
+        form{
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        }
+
+        input,
+        textarea{
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border: 1px solid #bbb;
+            font-size: 16px;
+        }
+
+        textarea{
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .error{
+            color: red;
+            margin-bottom: 10px;
+        }
+
+        .success{
+            color: green;
+            text-align: center;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        footer{
+            text-align: center;
+            padding: 30px;
+            color: gray;
+        }
+
+        @media(max-width:700px){
+
+            h1{
+                font-size: 32px;
+            }
+
+            .subtitle{
+                font-size: 18px;
+            }
+
+            .hero p{
+                font-size: 16px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="hero">
+
+        <img src="https://i.pinimg.com/originals/09/71/b9/0971b920ce27fe698296559b811d83c2.jpg?nii=t" alt="Фото">
+
+        <h1>Inzilya Sadykova</h1>
+
+        <p class="subtitle">
+            Студентка / Junior IT Specialist
+        </p>
+
+        <p>
+            Изучаю веб-разработку, автоматизацию технологических процессов,
+            базы данных и информационные системы.
+            Интересуюсь frontend-разработкой, аналитикой и UI/UX.
+        </p>
+
+        <div class="buttons">
+
+            <a href="#" class="btn">
+                Скачать резюме
+            </a>
+
+            <button class="btn btn-light" onclick="scrollToContacts()">
+                Связаться со мной
+            </button>
+
+        </div>
+
+    </div>
+
+</header>
+
+<section>
+
+    <h2>Опыт работы</h2>
+
+    <div class="grid">
+
+        <div class="card">
+
+            <h3>Стажёр</h3>
+
+            <p class="date">
+                ТАТСПЕЦТРАНСПОРТ | 2018–2019
+            </p>
+
+            <p>
+                Работа с базами данных 1С и документацией предприятия.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Помощник аналитика</h3>
+
+            <p class="date">
+                ТАГРАС | Практика
+            </p>
+
+            <p>
+                Помощь в составлении технических заданий
+                и описании бизнес-процессов.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section>
+
+    <h2>Образование</h2>
+
+    <div class="grid">
+
+        <div class="card">
+
+            <h3>МГТУ «СТАНКИН»</h3>
+
+            <p class="date">
+                2023–2027
+            </p>
+
+            <p>
+                Автоматизация технологических процессов и производств.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Курс 1С-разработчика</h3>
+
+            <p class="date">
+                Дополнительное обучение
+            </p>
+
+            <p>
+                Работа со справочниками, регистрами и отчетами в 1С.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section>
+
+    <h2>Навыки</h2>
+
+    <div class="skills">
+
+        <span class="skill">HTML</span>
+        <span class="skill">CSS</span>
+        <span class="skill">JavaScript</span>
+        <span class="skill">GitHub</span>
+        <span class="skill">SQL</span>
+        <span class="skill">1С</span>
+        <span class="skill">Коммуникация</span>
+        <span class="skill">Аналитическое мышление</span>
+
+    </div>
+
+</section>
+
+<section id="contacts">
+
+    <h2>Связаться со мной</h2>
+
+    <form id="contactForm">
+
+        <input type="text" id="name" placeholder="Ваше имя">
+
+        <input type="email" id="email" placeholder="Ваш email">
+
+        <textarea id="message" placeholder="Ваше сообщение"></textarea>
+
+        <div class="error" id="errorText"></div>
+
+        <button type="submit" class="btn">
+            Отправить
+        </button>
+
+        <div class="success" id="successText"></div>
+
+    </form>
+
+</section>
+
+<footer>
+
+    <p>
+        © 2026 Inzilya Sadykova
+    </p>
+
+</footer>
+
+<script>
+
+    // Плавный скролл к контактам
+    function scrollToContacts(){
+
+        document.getElementById("contacts").scrollIntoView({
+            behavior: "smooth"
+        });
+
+    }
+
+    // Валидация формы
+    document.getElementById("contactForm").addEventListener("submit", function(event){
+
+        event.preventDefault();
+
+        let name = document.getElementById("name").value.trim();
+        let email = document.getElementById("email").value.trim();
+        let message = document.getElementById("message").value.trim();
+
+        let errorText = document.getElementById("errorText");
+        let successText = document.getElementById("successText");
+
+        errorText.textContent = "";
+        successText.textContent = "";
+
+        if(name === "" || email === "" || message === ""){
+
+            errorText.textContent = "Заполните все поля";
+            return;
+
+        }
+
+        if(!email.includes("@")){
+
+            errorText.textContent = "Введите корректный email";
+            return;
+
+        }
+
+        successText.textContent = "Сообщение успешно отправлено!";
+
+        document.getElementById("contactForm").reset();
+
+    });
+
+    // Анимация появления блоков
+    const sections = document.querySelectorAll("section");
+
+    function showSections(){
+
+        sections.forEach(section => {
+
+            let top = section.getBoundingClientRect().top;
+            let windowHeight = window.innerHeight;
+
+            if(top < windowHeight - 100){
+
+                section.classList.add("show");
+
+            }
+
+        });
+
+    }
+
+    window.addEventListener("scroll", showSections);
+
+    window.addEventListener("load", showSections);
+
+</script>
+
+</body>
+</html>
